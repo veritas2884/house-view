@@ -1,0 +1,43 @@
+[Unit]
+Description=House View private display gateway
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=house-view
+DynamicUser=yes
+StateDirectory=house-view
+StateDirectoryMode=0700
+WorkingDirectory=/opt/house-view
+Environment=HOUSE_STATE=/var/lib/house-view
+Environment=PYTHONPATH=/opt/house-view/runtime
+LoadCredential=settings.json:/etc/house-view/settings.json
+LoadCredentialEncrypted=ha:/etc/house-view/ha.cred
+ExecStart=/usr/bin/python3 -B -s /opt/house-view/service.py
+Restart=on-failure
+RestartSec=20
+UMask=0077
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectControlGroups=yes
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+ProtectKernelLogs=yes
+RestrictSUIDSGID=yes
+RestrictAddressFamilies=AF_INET AF_UNIX
+LockPersonality=yes
+IPAddressDeny=any
+IPAddressAllow=localhost
+IPAddressAllow=10.0.0.0/8 172.16.0.0/12 192.168.0.0/16
+MemoryMax=256M
+TasksMax=32
+StandardOutput=null
+StandardError=null
+
+[Install]
+WantedBy=multi-user.target

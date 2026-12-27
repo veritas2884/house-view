@@ -1,0 +1,22 @@
+{
+    "title": "Birch Cottage · Demo",
+    "condition": "Clear night",
+    "temperature": "41°F",
+    "art": false,
+    "canReceive": false,
+    "actions": ["first", "second", "vehicle", "system"],
+    "insights": ["Main floor is warming up", "Charging will stop at 80%", "This fictional home works offline. Choose Lock to exit."],
+    "floors": [],
+    "tiles": [
+        {"id":"first","label":"Main floor","value":"68°F","detail":"Heating to 70°F · 41% RH"},
+        {"id":"second","label":"Loft","value":"66°F","detail":"Target 66°F · 44% RH"},
+        {"id":"vehicle","label":"Electric car","value":"73%","detail":"Charging · 7.4 kW"},
+        {"id":"system","label":"Media server","value":"Online","detail":"Last backup 2 h ago"}
+    ],
+    "details": {
+        "first": ["Room · 68°F", "Target · 70°F", "Humidity · 41%", "Heating"],
+        "second": ["Room · 66°F", "Target · 66°F", "Humidity · 44%", "Idle"],
+        "vehicle": ["Battery · 73%", "Limit · 80%", "Cable · Connected", "Power · 7.4 kW"],
+        "system": ["CPU · 12%", "Memory · 32%", "Space available · 68%", "Media · Responding", "Backup · Succeeded"]
+    }
+}

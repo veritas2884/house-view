@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0d131b">
+<title>House View · Interactive demo for Home Assistant</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="view.css">
+<script src="demo.js" defer></script>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="mark" viewBox="0 0 32 32"><path d="M2 15 16 3l14 12M6 15v13h20V15"/><path d="M13 18h6v10h-6z" fill="currentColor"/></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+ <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 16v4h16v-4"/></symbol>
+ <symbol id="rain" viewBox="0 0 24 24"><path d="M5 14a4 4 0 0 1 0-8 6 6 0 0 1 11.5 1 3.6 3.6 0 1 1 2 7M9 12l-2 5m7-5-3 8m7-4-2 5"/></symbol>
+ <symbol id="snow" viewBox="0 0 24 24"><path d="M12 2v20M3 7l18 10M3 17 21 7M9 4l3 3 3-3M9 20l3-3 3 3M4 11l4-1-1-4M17 18l-1-4 4-1M4 13l4 1-1 4M17 6l-1 4 4 1"/></symbol>
+ <symbol id="mist" viewBox="0 0 24 24"><path d="M3 6h13m-8 4h13M3 14h18M5 18h11"/></symbol>
+ <symbol id="clear" viewBox="0 0 24 24"><path d="M20 15a9 9 0 0 1-11-12A9.3 9.3 0 1 0 20 15Z"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+ <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><path d="M7 4v16l12-8Z"/></symbol>
+</svg>
+<header>
+ <div class="wordmark"><svg><use href="#mark"/></svg>House View</div>
+ <nav aria-label="Get started">
+ <button class="release" aria-label="Download House View"><svg><use href="#down"/></svg>Download</button>
+ <button class="primary" id="setup">Set up my home <svg><use href="#arrow"/></svg></button>
+ </nav>
+</header>
+<main>
+ <section class="scene" aria-label="Interactive sample dashboard">
+  <div class="plate">
+   <img alt="A fictional stone and timber home at dusk" src="sycamore.png" width="1672" height="941" fetchpriority="high">
+   <canvas aria-hidden="true"></canvas>
+   <button class="window den" aria-pressed="true" aria-label="Den lights"></button>
+   <button class="window entry" aria-pressed="true" aria-label="Entry lights"></button>
+   <button class="window loft" aria-pressed="true" aria-label="Loft lights"></button>
+   <div class="house">
+    <div class="tag"><b></b>Interactive demo</div>
+    <h1>The Sycamore</h1>
+    <div class="temp"><span id="degrees">46°</span><span class="unit">F</span></div>
+    <div class="condition" aria-live="polite"><svg><use href="#rain"/></svg><span id="condition">Rain</span></div>
+    <span id="wind">Wind 11 mph</span>
+   </div>
+  </div>
+  <div class="weather" role="group" aria-label="Sample weather">
+   <button aria-pressed="true" data-mode="rain"><svg><use href="#rain"/></svg>Rain</button>
+   <button aria-pressed="false" data-mode="snow"><svg><use href="#snow"/></svg>Snow</button>
+   <button aria-pressed="false" data-mode="mist"><svg><use href="#mist"/></svg>Fog</button>
+   <button aria-pressed="false" data-mode="clear"><svg><use href="#clear"/></svg>Clear</button>
+   <button id="motion" aria-label="Pause animation"><svg><use href="#pause"/></svg></button>
+  </div>
+  <div class="dock">
+   <button data-panel="0"><span class="label">Main floor</span><span class="dial">69°</span><span class="reading" id="zone0">Heat to 71°</span></button>
+   <button data-panel="1"><span class="label">Upstairs</span><span class="dial silver">68°</span><span class="reading" id="zone1">Idle at 68°</span></button>
+   <button data-panel="2"><span class="label">Electric car</span><span class="car"></span><span class="reading" id="battery">76% · Charging</span></button>
+   <button data-panel="3"><span class="label">Home server</span><span class="rack"><i></i><i></i><i></i></span><span class="reading"><b></b>Online · 18% CPU</span></button>
+  </div>
+ </section>
+ <div class="hint"><span>Change the weather, tap a window or try a device.</span><button id="reset">Reset demo</button></div>
+ <footer>Fictional home and devices <span>·</span> No connection to a real household</footer>
+</main>
+<dialog id="downloads" aria-labelledby="releaseTitle">
+ <div class="bar"><div class="tag">Public release</div><button class="close" aria-label="Close downloads"><svg><use href="#close"/></svg></button></div>
+ <h2 id="releaseTitle">Get House View</h2>
+ <p>Download <strong>House-View-Setup.zip</strong> and open <strong>Start here.md</strong>. The kit includes the Home Assistant card, an offline demo, a setup wizard and optional native app source.</p>
+ <p class="aside">No GitHub account needed. Setting up with an AI assistant? Give it the <a href="https://github.com/veritas2884/house-view/blob/main/AI_SETUP.md" target="_blank" rel="noopener noreferrer">local setup guide ↗</a>.</p>
+ <a class="release-link" href="https://github.com/veritas2884/house-view/releases/latest/download/House-View-Setup.zip" target="_blank" rel="noopener noreferrer">Download setup ZIP ↓</a>
+</dialog>
+<dialog id="device" aria-labelledby="panelTitle">
+ <div class="bar"><div class="tag">Simulated device</div><button class="close" aria-label="Close"><svg><use href="#close"/></svg></button></div>
+ <h2 id="panelTitle"></h2><div id="detail"></div>
+</dialog>
+<dialog id="wizard" aria-labelledby="stepTitle">
+ <div class="bar"><div class="tag" id="progress"></div><button class="close" aria-label="Close setup"><svg><use href="#close"/></svg></button></div>
+ <progress value="1" max="4" aria-label="Setup progress"></progress>
+ <h2 tabindex="-1" id="stepTitle"></h2>
+ <form autocomplete="off" spellcheck="false" novalidate>
+  <section data-title="Install the dashboard card">
+   <p>You’ll need permission to manage dashboard resources on your own Home Assistant. This wizard generates YAML on this device.</p>
+   <ol>
+    <li id="get"><a href="https://github.com/veritas2884/house-view/releases/latest" target="_blank" rel="noopener noreferrer">Open the latest release ↗</a> and download <strong>House-View-Setup.zip</strong> under Assets.</li>
+    <li>Extract the ZIP. Copy only <code>house-view.js</code> into the <code>www</code> folder in your Home Assistant configuration directory. If you just created the folder, restart Home Assistant when convenient.</li>
+    <li>In Settings → Dashboards → ⋮ → Resources, add <code>/local/house-view.js?v=414</code> as a JavaScript module. Enable Advanced mode in your profile if Resources is missing. Reload your browser.</li>
+   </ol>
+   <p class="aside">Already installed? Continue to your house details. This wizard builds a read-only card. Native apps have a separate setup guide in the ZIP.</p>
+  </section>
+  <section data-title="Your home and weather" hidden>
+   <p>Upload a front-facing 16:9 photo to the top level of <strong>My media</strong> in Home Assistant. Keep photos out of <code>www</code>. Enter just the filename here.</p>
+   <div class="grid">
+    <label>Dashboard title<input name="title" value="My home" maxlength="70" required></label>
+    <label>Exterior filename<input name="photo" placeholder="front.jpg" required></label>
+    <label>Weather entity<input name="weather" placeholder="weather.forecast_home" required></label>
+    <label>Door bearing ° <small>optional</small><input name="facing" inputmode="numeric" placeholder="0 North · 180 South"></label>
+    <label>Daytime filename <small>optional</small><input name="day_photo" placeholder="day.jpg"></label>
+   </div>
+   <p class="aside">Find IDs in Home Assistant under Developer tools → States. Use the bearing looking out your front door. If omitted, the card assumes south.</p>
+  </section>
+  <section data-title="Choose your devices" hidden>
+   <p>All fields are optional. Use entity IDs from your Home Assistant. Pick a percentage sensor and a charging status sensor for the same car.</p>
+   <div class="grid">
+    <label>First thermostat<input name="first" placeholder="climate.downstairs"></label>
+    <label>Second thermostat<input name="second" placeholder="climate.upstairs"></label>
+    <label>Vehicle battery %<input name="vehicle" placeholder="sensor.car_battery"></label>
+    <label>Charging status<input name="charging" placeholder="sensor.car_status"></label>
+    <label>Vehicle filename<input name="vehicle_photo" placeholder="car.png"></label>
+    <label>Server metric<input name="system" placeholder="sensor.cpu_load"></label>
+    <label>GPU metric<input name="gpu" placeholder="sensor.gpu_temperature"></label>
+   </div>
+  </section>
+  <section data-title="Add your card" hidden>
+   <p>Choose <strong>Edit dashboard → Add card → Manual</strong>. Replace the example YAML with the configuration below and save.</p>
+   <pre id="yaml" tabindex="0"></pre>
+   <div class="tools"><button type="button" id="copy">Copy YAML</button><button type="button" id="save">Save YAML</button></div>
+   <p class="aside">Check the photo and temperature. In the visual editor, place window lights and trace roof and paving surfaces for weather effects. The wizard checks format only. Home Assistant checks the actual entities.</p>
+   <p>For native displays, follow <code>gateway/README.md</code> and <code>clients/README.md</code> in the ZIP.</p>
+  </section>
+  <div role="status" id="result"></div>
+  <p class="privacy">Your entries stay in this tab. No password, token or home address is needed. Closing setup clears the form.</p>
+  <div class="actions"><button type="button" id="back">Back</button><button class="primary" id="next" type="submit">Continue</button></div>
+ </form>
+</dialog>
+<noscript>Enable JavaScript to try the weather and setup wizard.</noscript>
+</body></html>

@@ -1,0 +1,4 @@
+<resources>
+    <string name="return_title">Return to House View</string>
+    <string name="return_description">Reopen the dashboard on this paired wall display after five minutes without interaction or sooner after a crash. When camera access is enabled, a new front-door ring can also reopen House View while another app is visible. The timer uses activity signals across apps. It does not read or save text, screen contents or app names. A locked or sleeping screen stays locked or asleep. Turn this service off to stop automatic return.</string>
+</resources>

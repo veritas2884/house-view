@@ -1,0 +1,10 @@
+**/build/
+**/.gradle/
+**/.kotlin/
+*.xcodeproj/
+DerivedData/
+local.properties
+*.housepair
+*.keystore
+*.jks
+.DS_Store

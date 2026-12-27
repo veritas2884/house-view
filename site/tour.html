@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src blob: data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>House View · Offline tour</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% 0%,#203750,transparent 73%),#09131e;color:#e4f1ff;font:16px/1.5 system-ui,sans-serif}
+main{width:min(96%,1100px);margin:3vh auto}nav,section{display:flex;gap:.45em;align-items:center;flex-wrap:wrap;padding:12px 2px}
+h1{margin:0 auto 0 0;font-size:22px;letter-spacing:-.04em}button{padding:10px 16px;cursor:pointer;border:1px solid #ffffff38;border-radius:25px;background:#142233;color:inherit;font:inherit;font-size:14px}
+button[aria-pressed=true]{background:#d3e7fa;color:#1b3146}house-view{box-shadow:0 22px 92px #0004}house-view-editor{padding:2vw;background:#16273a;border-radius:20px;display:block}
+footer{color:#b5cde5;font-size:14px;margin:6px 0 22px} [hidden]{display:none!important}button:focus-visible{outline:3px solid #f4d198}
+</style></head>
+<body><main>
+<nav><h1>House View</h1><button data-sky="rainy" aria-pressed="true">Rain</button><button data-sky="snowy">Snow</button><button data-sky="fog">Fog</button><button data-sky="clear-night">Clear</button></nav>
+<house-view></house-view>
+<section><button id="lights">Change sample lights</button><button id="link">Disconnect</button><button id="edit">Try setup</button><button id="reset">Reset</button></section>
+<footer>Offline tour · Fictional house and sample readings. Try tracing the roof or placing a light below. Changes last until you reload. Only example.png is available here.</footer>
+<house-view-editor hidden></house-view-editor>
+</main><script>
+(()=>{
+/* CARD_SOURCE */
+})();
+const card=document.querySelector('house-view'), edit=document.querySelector('house-view-editor');
+const lookup=id=>document.getElementById(id);
+const sample=atob('FICTIONAL_IMAGE');
+const file=Uint8Array.from(sample,c=>c.charCodeAt(0));
+const item=(state,friendly_name,attributes={})=>({state,last_updated:new Date().toISOString(),attributes:{friendly_name,...attributes}});
+const sampleHouse={
+  connection:{},user:{id:'demo'}, connected:true,
+  states:{
+    'weather.sky':item('rainy','Outdoor',{temperature:46,temperature_unit:'°F',wind_speed:11,wind_speed_unit:'mph',wind_bearing:270}),
+    'light.den':item('on','Den'),'light.hall':item('on','Entry'),'light.loft':item('off','Loft'),'light.porch':item('on','Porch'),
+    'climate.down':item('heat','Main floor',{current_temperature:69,temperature:71}),
+    'climate.up':item('idle','Upstairs',{current_temperature:68,temperature:68}),
+    'sensor.ev_status':item('charging','Charge status'),
+    'sensor.car':item('76','Electric car',{unit_of_measurement:'%'}),
+    'sensor.nas':item('18','CPU load',{unit_of_measurement:'%'}),
+    'sensor.graphics':item('54','Temperature',{unit_of_measurement:'°C'})
+  },
+  fetchWithAuth:async path=>path==='/media/local/example.png'?new Response(file,{headers:{'Content-Type':'image/png'}}):new Response(null,{status:404})
+};
+const config={type:'custom:house-view',sample:true,title:'The Sycamore',photo:'example.png',weather:'weather.sky',first:'climate.down',second:'climate.up',vehicle:'sensor.car',charging:'sensor.ev_status',system:'sensor.nas',gpu:'sensor.graphics',points:[{entity:'light.den',x:26,y:46},{entity:'light.hall',x:46.5,y:58},{entity:'light.loft',x:59,y:46}],surfaces:[{"kind":"roof","depth":[230,450],"points":[[18.6,35.282],[22.368,35.282],[18.361,42.933],[16.866,47.29]]},{"kind":"roof","depth":[210,455],"points":[[27.093,31.137],[48.086,29.756],[40.012,43.039],[33.194,42.933]]},{"kind":"roof","depth":[260,468],"points":[[60.706,29.862],[62.44,29.862],[70.036,43.146],[66.627,43.039]]},{"kind":"roof","depth":[245,490],"points":[[70.156,43.464],[75.778,43.464],[69.677,59.405],[69.139,55.048]]},{"kind":"roof","depth":[280,490],"points":[[75.778,43.464],[82.297,36.451],[69.916,59.83],[69.557,59.617]]},{"kind":"roof","depth":[230,490],"points":[[86.005,43.358],[88.457,43.358],[92.105,54.729],[91.328,54.41]]},{"kind":"roof","depth":[510,650],"points":[[21.172,52.604],[30.502,52.604],[38.995,55.898],[13.397,55.898]]},{"kind":"ledge","depth":[395,560],"points":[[18.541,42.933],[25.957,29.012],[25.957,29.543],[18.541,43.464]]},{"kind":"ledge","depth":[395,560],"points":[[25.957,29.012],[33.313,43.252],[33.313,43.783],[25.957,29.543]]},{"kind":"ledge","depth":[395,560],"points":[[43.002,39.639],[53.05,20.191],[53.05,20.723],[43.002,40.17]]},{"kind":"ledge","depth":[395,560],"points":[[53.05,20.191],[57.416,28.693],[57.416,29.224],[53.05,20.723]]},{"kind":"ledge","depth":[395,560],"points":[[51.136,41.339],[58.672,26.249],[58.672,26.78],[51.136,41.87]]},{"kind":"ledge","depth":[395,560],"points":[[58.672,26.249],[66.507,41.552],[66.507,42.083],[58.672,26.78]]},{"kind":"ledge","depth":[395,560],"points":[[69.498,60.68],[82.476,36.451],[82.476,36.982],[69.498,61.211]]},{"kind":"ledge","depth":[395,560],"points":[[82.476,36.451],[94.378,60.043],[94.378,60.574],[82.476,36.982]]},{"kind":"paving","depth":[700,1500],"points":[[0,89.586],[35.885,81.615],[35.885,100],[0,100]]},{"kind":"paving","depth":[700,1500],"points":[[35.885,81.615],[100,79.702],[100,100],[35.885,100]]}]};
+function show(){card.hass=sampleHouse;edit.hass=sampleHouse;}
+card.setConfig(config);edit.setConfig(config);show();
+edit.addEventListener('config-changed',e=>card.setConfig(e.detail.config));
+for (const b of document.querySelectorAll('[data-sky]')) b.onclick=()=>{
+  const cond=b.dataset.sky;
+  const a=sampleHouse.states['weather.sky'].attributes;
+  sampleHouse.states['weather.sky']=item(cond,'Outdoor',{...a,temperature:({snowy:27,rainy:46,fog:53,'clear-night':58})[cond]});
+  for (const other of document.querySelectorAll('[data-sky]'))other.setAttribute('aria-pressed',String(b===other));
+  show();
+};
+lookup('lights').onclick=()=>{
+  for (const [k,v] of Object.entries(sampleHouse.states)) if(k.startsWith('light.'))sampleHouse.states[k]={...v,state:v.state==='on'?'off':'on'};
+  show();
+};
+lookup('link').onclick=()=>{
+  sampleHouse.connected=!sampleHouse.connected;
+  lookup('link').textContent=sampleHouse.connected?'Disconnect':'Reconnect';show();
+};
+lookup('edit').onclick=()=>{edit.hidden=!edit.hidden;lookup('edit').textContent=edit.hidden?'Try setup':'Close setup';if(!edit.hidden)edit.scrollIntoView({block:'start'});};
+lookup('reset').onclick=()=>location.reload();
+</script></body></html>

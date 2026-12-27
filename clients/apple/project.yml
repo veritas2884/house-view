@@ -1,0 +1,40 @@
+name: HouseView
+options:
+  deploymentTarget:
+    macOS: '14.0'
+    iOS: '17.0'
+    tvOS: '17.0'
+settings:
+  base:
+    SWIFT_VERSION: '5.0'
+    GENERATE_INFOPLIST_FILE: YES
+    INFOPLIST_KEY_NSLocalNetworkUsageDescription: Connect to your paired House View gateway.
+    INFOPLIST_KEY_NSMicrophoneUsageDescription: Record a question only when you choose to talk.
+    MARKETING_VERSION: '0.1'
+    CURRENT_PROJECT_VERSION: '4'
+    PRODUCT_BUNDLE_IDENTIFIER: app.houseview.client
+    INFOPLIST_KEY_CFBundleDisplayName: House View
+    INFOPLIST_KEY_UILaunchScreen_Generation: YES
+    INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+    ENABLE_HARDENED_RUNTIME: YES
+targets:
+  HouseMac:
+    type: application
+    platform: macOS
+    sources: [Sources, ../demo]
+    settings:
+      base:
+        CODE_SIGN_ENTITLEMENTS: HouseMac.entitlements
+        CURRENT_PROJECT_VERSION: '5'
+  HouseMobile:
+    type: application
+    platform: iOS
+    sources: [Sources, ../demo]
+    settings:
+      base:
+        TARGETED_DEVICE_FAMILY: '1,2'
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+  HouseTV:
+    type: application
+    platform: tvOS
+    sources: [Sources, ../demo]
